@@ -91,12 +91,13 @@ You are new to Python projects. These tasks build the habits used everywhere els
 
 ## Phase D2: Data
 
-- [ ] **D2.1 Licence check, manifest and download script**
+- [x] **D2.1 Licence check, manifest and download script**
   - Open the FinanceBench GitHub repo. Read its LICENSE file (or state that there is none). Record the result in DECISIONS.md and update spec Section 8.
   - Count the distinct `doc_name` values in the open sample and record it.
   - Write `scripts/download_data.py`: downloads the two JSONL files and the PDFs the questions need into `data/raw/`, checks SHA-256 against `data/manifest.json`, and stops on a mismatch.
   - Unit test the checksum function with a small fixture file whose hash you computed with `certutil -hashfile <file> SHA256` (Windows).
   - **Done when:** a fresh run downloads all files and prints `all checksums OK`; a deliberately corrupted file makes it exit with a non-zero code; `data/raw/` is not tracked by git.
+  - D2.1 note: 84 distinct `doc_name`s. Licence CC BY-NC 4.0 (Hugging Face card; no LICENSE on GitHub). Deferred: the `certutil` fixture test for `sha256_file` and the corrupted-file exit-code test (both need the manifest functions to take paths); pick them up in T8.2 at the latest.
 
 - [ ] **D2.2 Load questions and metadata into PostgreSQL**
   - `src/finrag/db.py` (SQLAlchemy engine) and the first Alembic migration create the tables this task needs from spec Section 6 (`documents`, `questions`, `evidence`).

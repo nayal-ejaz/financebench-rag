@@ -122,3 +122,12 @@ NEXT TASK: S1.4 Gemini API access
 - Problems and fixes: `git grep -i "AIza"` matched the roadmap's own instruction text (switched to the full key pattern); the rate-limit table first showed only one row ("See more" expands it).
 - Open questions: model ID strings came from the pricing page, not AI Studio "Get code"; confirm in A5.1 when code first calls the model. Line-ending-only changes in 8 files on main still to be discarded or committed. Trunk-based or branch per task still open.
 - Next: D2.1 Licence check, manifest and download script
+
+
+## 2026-12-12 D2.1
+- Did: Moved the download script to `scripts/download_data.py` and wrapped it in `main()` with a `__main__` guard. Owner wrote the PDF loop; AI wrote `sha256_file`, `write_manifest` and `check_manifest`. The first run writes `data/manifest.json`; later runs skip PDFs whose hash matches, then check every file and exit 1 on a mismatch or missing file. `.gitignore` now has `data/*` plus `!data/manifest.json`, so the manifest is committed and the PDFs aren't. Licence: no LICENSE on GitHub; the Hugging Face card says CC BY-NC 4.0.
+- Verified by: first run downloaded 84 PDFs (84 distinct `doc_name`s) plus the 2 JSONL files, 160 MB in total, with no PDF under 10 KB. The manifest has 86 entries. `git check-ignore` shows `data/raw` ignored, and `git status` shows only `data/manifest.json` under `data/`.
+- Problems and fixes: an old VS Code tab for the moved `src/download_data.py` made Claude Code's edits look lost (closed it without saving); importing the script would have run every download (top-level code moved into `main()`); `data/` in `.gitignore` also hid the manifest (changed to `data/*` plus `!data/manifest.json`); `git commit` without `-m`.
+- Deferred: the `sha256_file` fixture test (hash from `certutil`), the corrupted-file exit-code test, and confirming that a second run prints `all checksums OK`. Testing the manifest functions needs their paths passed in as parameters.
+- Process: owner does mechanical steps and drafts Claude Code prompts himself, and the planning chat critiques them. Claude Code no longer quizzes (rule 12 split). Style and scope rules added to CLAUDE.md. Docker Desktop installed on WSL 2.
+- Next: S1.5 Local PostgreSQL and migrations
