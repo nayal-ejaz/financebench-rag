@@ -13,6 +13,17 @@ Version changes later go through a Change Request (`/change`).
 | Docker | | | | |
 
 
+## Database (S1.5)
+
+| Item | Version | Licence | Source checked | Date checked |
+|---|---|---|---|---|
+| Docker image | `pgvector/pgvector:0.8.7-pg18` (pinned tag, not the moving `pg18`) | PostgreSQL Licence | https://hub.docker.com/r/pgvector/pgvector/tags | 2026-12-12 |
+| PostgreSQL | 18 | PostgreSQL Licence | same image tag | 2026-12-12 |
+| pgvector | 0.8.7 (spec minimum 0.8.7: security fixes in 0.8.2 and 0.8.7) | PostgreSQL Licence | same image tag | 2026-12-12 |
+| Volume mount path | `/var/lib/postgresql` (changed in PostgreSQL 18; the old `/var/lib/postgresql/data` mount does not persist data on 18+) | n/a | https://hub.docker.com/_/postgres (PGDATA section) | 2026-12-12 |
+
+Not chosen: `1.0.0-pg18` and `1.0.0-pg19`. pgvector 1.0.0 is a major release published about 2026-12-08 (five days old when checked), the project only needs exact `<=>` search which 0.8.7 has, and hosted PostgreSQL support for 1.0.0 and PostgreSQL 19 is unconfirmed. Revisit in L9.1 when the host is chosen.
+
 ## Runtime libraries
 
 | Library | Version | Licence | Source checked | Date checked |
@@ -21,6 +32,9 @@ Version changes later go through a Change Request (`/change`).
 | uvicorn | | | | |
 | pydantic | 2.14.2 | MIT | https://pypi.org/project/pydantic/ | 2026-11-03 |
 | pydantic-settings | 2.16.2 | MIT | https://pypi.org/project/pydantic-settings/ | 2026-11-03 |
+| sqlalchemy | 2.1.10 | MIT | uv.lock; package METADATA | 2026-12-12 |
+| psycopg (with `[binary]` extra, psycopg-binary 3.3.10) | 3.3.10 | LGPL-3.0-only | uv.lock; package METADATA | 2026-12-12 |
+| alembic | 1.20.1 | MIT | uv.lock; package METADATA | 2026-12-12 |
 | pypdf | | | | |
 | rank-bm25 | | | | |
 | numpy | | | | |

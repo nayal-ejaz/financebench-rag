@@ -1,25 +1,24 @@
-import urllib.request
-import json
 import hashlib
+import json
 import sys
+import urllib.request
 from pathlib import Path
 
 
-
 def main():
-    url = "https://raw.githubusercontent.com/patronus-ai/financebench/refs/heads/main/data/financebench_open_source.jsonl"                      # the Raw URL
-    dest = "data/raw/financebench_open_source.jsonl"            # the file name to save as
+    url_ques = "https://raw.githubusercontent.com/patronus-ai/financebench/refs/heads/main/data/financebench_open_source.jsonl"                      # the Raw URL - contains questions
+    dest_ques = "data/raw/financebench_open_source.jsonl"            # the file name to save as
 
-    urllib.request.urlretrieve("https://raw.githubusercontent.com/patronus-ai/financebench/refs/heads/main/data/financebench_open_source.jsonl", "data/raw/financebench_open_source.jsonl")
-    print("downloaded", dest)
+    urllib.request.urlretrieve(url_ques, dest_ques)
+    print("downloaded", dest_ques)
 
 
 
-    url = "https://raw.githubusercontent.com/patronus-ai/financebench/refs/heads/main/data/financebench_document_information.jsonl"                      # the Raw URL
-    dest = "data/raw/financebench_document_information.jsonl"            # the file name to save as
+    url_docs = "https://raw.githubusercontent.com/patronus-ai/financebench/refs/heads/main/data/financebench_document_information.jsonl"                      # the Raw URL - contains documents
+    dest_docs = "data/raw/financebench_document_information.jsonl"            # the file name to save as
 
-    urllib.request.urlretrieve("https://raw.githubusercontent.com/patronus-ai/financebench/refs/heads/main/data/financebench_document_information.jsonl", "data/raw/financebench_document_information.jsonl")
-    print("downloaded", dest)
+    urllib.request.urlretrieve(url_docs, dest_docs)
+    print("downloaded", dest_docs)
 
 
     names = set()

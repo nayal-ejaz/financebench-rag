@@ -79,7 +79,7 @@ You are new to Python projects. These tasks build the habits used everywhere els
   - **Done when:** VERSIONS.md has the model IDs and limits, and `git grep -E "AIza[0-9A-Za-z_-]{35}"` (the shape of a Google API key) returns nothing.
   - S1.4 note: models chosen are `gemini-3.5-flash-lite` (answer) and `gemini-3.1-flash-lite` (judge). The check pattern was changed from the bare `AIza` prefix, which matched this line itself.
 
-- [ ] **S1.5 Local PostgreSQL and migrations** (CR-1)
+- [x] **S1.5 Local PostgreSQL and migrations** (CR-1)
   - Install Docker Desktop (`VERIFY:` current Windows requirements, including WSL 2, on the Docker docs).
   - `docker-compose.yml` with one service: PostgreSQL with pgvector. `VERIFY:` image tag with pgvector 0.8.7 or newer on the pgvector Docker Hub page. Record versions in VERSIONS.md.
   - Add SQLAlchemy, psycopg 3 and Alembic. `alembic init`, then an empty baseline migration.
